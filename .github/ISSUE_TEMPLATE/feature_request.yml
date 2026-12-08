@@ -1,0 +1,19 @@
+name: Feature Request
+description: Propose an improvement or ecosystem integration for Depveridian
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement
+      description: What supply chain risk or workflow gap does this address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Expected CLI, policy, MCP, or parser behavior.
+    validations:
+      required: true

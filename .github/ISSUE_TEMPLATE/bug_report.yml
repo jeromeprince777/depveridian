@@ -1,0 +1,36 @@
+name: Bug Report
+description: Report a bug or false positive/negative in Depveridian
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Concise description of the unexpected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction Steps
+      description: Command, manifest snippet (without secrets), and environment details.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Depveridian Version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - Linux
+        - Windows
+        - macOS
+    validations:
+      required: true
