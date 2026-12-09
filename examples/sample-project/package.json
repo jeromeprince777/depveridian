@@ -1,0 +1,11 @@
+{
+  "name": "depveridian-sample-app",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "express": "4.21.2"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.1"
+  }
+}
