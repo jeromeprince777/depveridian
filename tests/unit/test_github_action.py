@@ -6,7 +6,16 @@ from pathlib import Path
 
 import yaml
 
+from depveridian.policies import load_policy_file
+from depveridian.schemas import SeverityLevel
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
+
+
+def test_example_policy_file_loads_cleanly() -> None:
+    cfg = load_policy_file(REPO_ROOT / "depveridian.example.yaml")
+    assert SeverityLevel.CRITICAL in cfg.vulnerabilities.fail_on
+    assert SeverityLevel.HIGH in cfg.vulnerabilities.fail_on
 
 
 def test_action_yml_schema_and_security_hygiene() -> None:

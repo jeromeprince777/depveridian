@@ -34,6 +34,13 @@ class VulnerabilitiesPolicy(BaseModel):
     )
     scan_resolved_versions: bool = True
 
+    @field_validator("fail_on", mode="before")
+    @classmethod
+    def _normalize_severities(cls, value: object) -> object:
+        if isinstance(value, list):
+            return [v.strip().upper() if isinstance(v, str) else v for v in value]
+        return value
+
 
 class TyposquattingPolicy(BaseModel):
     """Configuration for package-name similarity heuristics."""
@@ -82,6 +89,13 @@ class EcosystemPolicyOverride(BaseModel):
     fail_on_unverified: bool | None = None
     vulnerabilities_fail_on: list[SeverityLevel] | None = None
     typosquatting_action: Literal["warn", "fail", "ignore"] | None = None
+
+    @field_validator("vulnerabilities_fail_on", mode="before")
+    @classmethod
+    def _normalize_severities(cls, value: object) -> object:
+        if isinstance(value, list):
+            return [v.strip().upper() if isinstance(v, str) else v for v in value]
+        return value
 
 
 class PolicyException(BaseModel):
