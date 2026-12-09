@@ -15,6 +15,7 @@ from depveridian.analysis import DependencyDiffEngine, DependencyDiffReport, Ver
 from depveridian.cache import SQLiteCache
 from depveridian.config import DepveridianSettings
 from depveridian.demo import run_offline_demo
+from depveridian.mcp_server import create_mcp_server
 from depveridian.policies import (
     PolicyConfig,
     PolicyConfigError,
@@ -389,6 +390,27 @@ def demo(
         diff_report=diff_report,
         verbose=True,
     )
+
+
+@app.command()
+def mcp(
+    workspace: Annotated[
+        Path | None,
+        typer.Option(
+            "--workspace",
+            "-w",
+            help="Authorized workspace root for read-only manifest/diff inspection.",
+        ),
+    ] = None,
+    offline: Annotated[
+        bool,
+        typer.Option("--offline", help="Serve cached metadata only without outbound requests."),
+    ] = False,
+) -> None:
+    """Start the read-only Depveridian stdio MCP server for AI coding agents."""
+    settings = _build_settings(offline=offline)
+    server = create_mcp_server(workspace_root=workspace, settings=settings)
+    server.run(transport="stdio")
 
 
 @cache_app.command("status")
