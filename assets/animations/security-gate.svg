@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 260" width="1120" height="260" role="img" aria-label="Animated Depveridian PR dependency security gate">
+  <rect width="1120" height="260" rx="14" fill="#0D1117" stroke="#1E4D3B" stroke-width="1.5" />
+  <text x="28" y="34" fill="#A7F3D0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700">PR DEPENDENCY SECURITY GATE (base..head)</text>
+
+  <!-- Base Revision -->
+  <g transform="translate(28, 60)">
+    <rect width="230" height="150" rx="10" fill="#11191F" stroke="#1F6F50" stroke-width="1.5" />
+    <text x="16" y="28" fill="#6EE7B7" font-family="ui-monospace, monospace" font-size="12" font-weight="700">BASE REVISION (main)</text>
+    <text x="16" y="58" fill="#D1D5DB" font-family="ui-monospace, monospace" font-size="12">requests==2.31.0</text>
+    <text x="16" y="82" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="12">pre-existing findings: 1</text>
+    <text x="16" y="106" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="12">read-only git show</text>
+  </g>
+
+  <!-- Candidate Revision -->
+  <g transform="translate(288, 60)">
+    <rect width="260" height="150" rx="10" fill="#11191F" stroke="#34D399" stroke-width="1.5" />
+    <text x="16" y="28" fill="#6EE7B7" font-family="ui-monospace, monospace" font-size="12" font-weight="700">HEAD REVISION (pull_request)</text>
+    <text x="16" y="58" fill="#10B981" font-family="ui-monospace, monospace" font-size="12">+ requests 2.31.0 -&gt; 2.32.3</text>
+    <text x="16" y="82" fill="#F87171" font-family="ui-monospace, monospace" font-size="12">+ fastapi-middleware-utils (404)</text>
+    <text x="16" y="106" fill="#FBBF24" font-family="ui-monospace, monospace" font-size="12">+ reqeusts (~requests)</text>
+    <text x="16" y="130" fill="#F87171" font-family="ui-monospace, monospace" font-size="12">+ demo-insecure-lib (HIGH OSV)</text>
+  </g>
+
+  <!-- Animated flow -->
+  <line x1="556" y1="135" x2="606" y2="135" stroke="#34D399" stroke-width="2.5" stroke-dasharray="5 4">
+    <animate attributeName="stroke-dashoffset" values="18;0" dur="1.2s" repeatCount="indefinite" />
+  </line>
+  <polygon points="604,129 616,135 604,141" fill="#34D399" />
+
+  <!-- Policy Gate -->
+  <g transform="translate(622, 60)">
+    <rect width="210" height="150" rx="10" fill="#0B241B" stroke="#10B981" stroke-width="1.5" />
+    <text x="16" y="28" fill="#34D399" font-family="ui-monospace, monospace" font-size="12" font-weight="700">POLICY EVALUATION</text>
+    <text x="16" y="58" fill="#E5E7EB" font-family="ui-monospace, monospace" font-size="12">not_found: FAIL</text>
+    <text x="16" y="82" fill="#E5E7EB" font-family="ui-monospace, monospace" font-size="12">high/crit vuln: FAIL</text>
+    <text x="16" y="106" fill="#E5E7EB" font-family="ui-monospace, monospace" font-size="12">typosquat: WARN</text>
+    <text x="16" y="130" fill="#E5E7EB" font-family="ui-monospace, monospace" font-size="12">policy tamper: WARN/FAIL</text>
+  </g>
+
+  <!-- Gate Outputs -->
+  <g transform="translate(862, 60)" font-family="ui-monospace, monospace" font-size="12" font-weight="700">
+    <rect x="0" y="0" width="230" height="42" rx="8" fill="#064E3B" stroke="#10B981">
+      <animate attributeName="opacity" values="0.7;1;0.7" dur="3s" repeatCount="indefinite" />
+    </rect>
+    <text x="16" y="26" fill="#6EE7B7">EXIT 0  | PASS (PR Clean)</text>
+
+    <rect x="0" y="54" width="230" height="42" rx="8" fill="#451A03" stroke="#F59E0B" />
+    <text x="16" y="80" fill="#FCD34D">EXIT 2  | INCONCLUSIVE</text>
+
+    <rect x="0" y="108" width="230" height="42" rx="8" fill="#450A0A" stroke="#EF4444">
+      <animate attributeName="stroke-width" values="1;2.5;1" dur="2s" repeatCount="indefinite" />
+    </rect>
+    <text x="16" y="134" fill="#FCA5A5">EXIT 1  | FAIL (Blocked)</text>
+  </g>
+</svg>

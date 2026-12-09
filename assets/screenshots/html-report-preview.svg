@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 460" width="1120" height="460" role="img" aria-label="Depveridian standalone HTML security report preview">
+  <rect width="1120" height="460" rx="14" fill="#0B1215" stroke="#1E4D3B" stroke-width="1.5" />
+  <!-- Browser window header -->
+  <rect x="0" y="0" width="1120" height="38" rx="14" fill="#11191F" />
+  <rect x="0" y="22" width="1120" height="16" fill="#11191F" />
+  <circle cx="24" cy="19" r="5" fill="#EF4444" />
+  <circle cx="42" cy="19" r="5" fill="#F59E0B" />
+  <circle cx="60" cy="19" r="5" fill="#10B981" />
+  <rect x="340" y="9" width="440" height="20" rx="6" fill="#0B241B" stroke="#1F6F50" />
+  <text x="560" y="23" text-anchor="middle" fill="#A7F3D0" font-family="ui-monospace, monospace" font-size="11.5">depveridian-report.html (self-contained, escaped)</text>
+
+  <!-- Report header -->
+  <text x="36" y="76" fill="#F0FDF4" font-family="ui-sans-serif, sans-serif" font-size="22" font-weight="700">Depveridian Supply Chain Report</text>
+  <text x="36" y="98" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="12">Target: offline-demo (synthetic fixtures) • Tool v0.1.0</text>
+  <rect x="930" y="58" width="154" height="32" rx="16" fill="#450A0A" stroke="#EF4444" />
+  <text x="1007" y="79" text-anchor="middle" fill="#FCA5A5" font-family="ui-monospace, monospace" font-size="13" font-weight="700">FAIL (exit 1)</text>
+
+  <!-- Summary KPI cards -->
+  <g transform="translate(36, 120)" font-family="ui-sans-serif, sans-serif">
+    <rect x="0" y="0" width="196" height="72" rx="10" fill="#11191F" stroke="#1F6F50" />
+    <text x="18" y="24" fill="#9CA3AF" font-size="12">Total Dependencies</text>
+    <text x="18" y="54" fill="#F0FDF4" font-size="26" font-weight="700">5</text>
+
+    <rect x="212" y="0" width="196" height="72" rx="10" fill="#0B241B" stroke="#10B981" />
+    <text x="230" y="24" fill="#A7F3D0" font-size="12">Verified in Registry</text>
+    <text x="230" y="54" fill="#34D399" font-size="26" font-weight="700">3</text>
+
+    <rect x="424" y="0" width="196" height="72" rx="10" fill="#2A1114" stroke="#EF4444" />
+    <text x="442" y="24" fill="#FCA5A5" font-size="12">Missing / Nonexistent</text>
+    <text x="442" y="54" fill="#F87171" font-size="26" font-weight="700">2</text>
+
+    <rect x="636" y="0" width="196" height="72" rx="10" fill="#11191F" stroke="#F59E0B" />
+    <text x="654" y="24" fill="#FCD34D" font-size="12">Unverified / Timeout</text>
+    <text x="654" y="54" fill="#FBBF24" font-size="26" font-weight="700">0</text>
+
+    <rect x="848" y="0" width="200" height="72" rx="10" fill="#11191F" stroke="#1F6F50" />
+    <text x="866" y="24" fill="#9CA3AF" font-size="12">Findings Recorded</text>
+    <text x="866" y="54" fill="#F0FDF4" font-size="26" font-weight="700">6</text>
+  </g>
+
+  <!-- Findings Table Preview -->
+  <g transform="translate(36, 214)">
+    <rect width="1048" height="214" rx="10" fill="#11191F" stroke="#1E4D3B" />
+    <rect width="1048" height="34" rx="10" fill="#0F2E22" />
+    <rect x="0" y="18" width="1048" height="16" fill="#0F2E22" />
+    <g font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#6EE7B7">
+      <text x="16" y="22">FINDING ID</text>
+      <text x="310" y="22">SEVERITY</text>
+      <text x="415" y="22">OUTCOME</text>
+      <text x="515" y="22">PACKAGE</text>
+      <text x="720" y="22">SUMMARY &amp; REMEDIATION</text>
+    </g>
+
+    <g font-family="ui-monospace, monospace" font-size="12" fill="#E5E7EB">
+      <text x="16" y="64" fill="#9CA3AF">DV-PYPI-VULNERABILITY-95C14E6B</text>
+      <text x="310" y="64" fill="#F87171" font-weight="700">HIGH</text>
+      <text x="415" y="64" fill="#F87171" font-weight="700">FAIL</text>
+      <text x="515" y="64">demo-insecure-lib@1.2.0</text>
+      <text x="720" y="64">GHSA-demo-0001-vuln (fixed: 1.2.4)</text>
+
+      <line x1="16" y1="80" x2="1032" y2="80" stroke="#1E3A2F" />
+
+      <text x="16" y="104" fill="#9CA3AF">DV-PYPI-MISSING-PACKAGE-A90A5FEC</text>
+      <text x="310" y="104" fill="#FCA5A5" font-weight="700">CRITICAL</text>
+      <text x="415" y="104" fill="#F87171" font-weight="700">FAIL</text>
+      <text x="515" y="104">fastapi-middleware-utils</text>
+      <text x="720" y="104">Not found in public pypi registry</text>
+
+      <line x1="16" y1="120" x2="1032" y2="120" stroke="#1E3A2F" />
+
+      <text x="16" y="144" fill="#9CA3AF">DV-PYPI-MISSING-PACKAGE-E00206DC</text>
+      <text x="310" y="144" fill="#FCA5A5" font-weight="700">CRITICAL</text>
+      <text x="415" y="144" fill="#F87171" font-weight="700">FAIL</text>
+      <text x="515" y="144">reqeusts@1.0.0</text>
+      <text x="720" y="144">Not found in public pypi registry</text>
+
+      <line x1="16" y1="160" x2="1032" y2="160" stroke="#1E3A2F" />
+
+      <text x="16" y="184" fill="#9CA3AF">DV-PYPI-TYPOSQUATTING-6AE21A59</text>
+      <text x="310" y="184" fill="#FBBF24" font-weight="700">MEDIUM</text>
+      <text x="415" y="184" fill="#FCD34D" font-weight="700">WARN</text>
+      <text x="515" y="184">reqeusts</text>
+      <text x="720" y="184">Resembles established package 'requests'</text>
+    </g>
+  </g>
+</svg>
