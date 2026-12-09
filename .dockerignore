@@ -1,0 +1,16 @@
+.git
+.venv
+venv
+dist
+build
+htmlcov
+.coverage
+.coverage.*
+.pytest_cache
+.ruff_cache
+.mypy_cache
+__pycache__
+*.py[cod]
+*.db
+*.sqlite
+node_modules
