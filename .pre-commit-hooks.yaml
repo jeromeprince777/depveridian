@@ -1,0 +1,7 @@
+- id: depveridian-scan
+  name: Depveridian dependency verification
+  description: Verify Python and JS/TS dependency manifests before commit without executing target code.
+  entry: depveridian scan .
+  language: python
+  pass_filenames: false
+  files: ^(requirements.*\.txt|pyproject\.toml|uv\.lock|package\.json|package-lock\.json)$

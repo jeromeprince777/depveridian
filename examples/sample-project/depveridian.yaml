@@ -1,0 +1,28 @@
+version: 1
+mode: strict
+registries:
+  allowed:
+    - pypi
+    - npm
+verification:
+  fail_on_not_found: true
+  fail_on_version_not_found: true
+  fail_on_unverified: true
+vulnerabilities:
+  fail_on:
+    - critical
+    - high
+  scan_resolved_versions: true
+typosquatting:
+  enabled: true
+  similarity_threshold: 0.90
+  action: warn
+licenses:
+  enabled: true
+  allowed:
+    - MIT
+    - Apache-2.0
+    - BSD-3-Clause
+  unknown_license_action: warn
+gate:
+  fail_on_inconclusive: true

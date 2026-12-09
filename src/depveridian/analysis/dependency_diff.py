@@ -112,7 +112,7 @@ def load_git_revision_inventory(repo_root: Path, rev: str) -> tuple[DependencyIn
     manifest_paths = [
         p
         for p in tracked_paths
-        if is_supported_manifest_name(Path(p).name) or Path(p).name == "depveridian.yaml"
+        if is_supported_manifest_name(Path(p).name) or p == "depveridian.yaml"
     ]
 
     file_hashes: set[str] = set()
@@ -348,24 +348,27 @@ def _detect_lockfile_drift(
     head_map = split_fp(head_fps)
     all_paths = set(base_map) | set(head_map)
 
-    has_lockfile = any(Path(p).name in _LOCKFILE_NAMES for p in all_paths)
-    if not has_lockfile:
+    lockfiles_by_dir: dict[str, set[str]] = {}
+    for p in all_paths:
+        if Path(p).name in _LOCKFILE_NAMES:
+            lockfiles_by_dir.setdefault(Path(p).parent.as_posix(), set()).add(p)
+    if not lockfiles_by_dir:
         return []
 
-    changed_manifests = [
-        p
-        for p in sorted(all_paths)
-        if (Path(p).name in _MANIFEST_NAMES or Path(p).name.startswith("requirements"))
-        and base_map.get(p) != head_map.get(p)
-    ]
-    changed_lockfiles = [
-        p
-        for p in sorted(all_paths)
-        if Path(p).name in _LOCKFILE_NAMES and base_map.get(p) != head_map.get(p)
-    ]
-    if changed_manifests and not changed_lockfiles:
-        return changed_manifests
-    return []
+    changed_lockfiles_by_dir: dict[str, set[str]] = {}
+    for p in all_paths:
+        if Path(p).name in _LOCKFILE_NAMES and base_map.get(p) != head_map.get(p):
+            changed_lockfiles_by_dir.setdefault(Path(p).parent.as_posix(), set()).add(p)
+
+    drifted_manifests: list[str] = []
+    for p in sorted(all_paths):
+        is_manifest = Path(p).name in _MANIFEST_NAMES or Path(p).name.startswith("requirements")
+        if not is_manifest or base_map.get(p) == head_map.get(p):
+            continue
+        parent_key = Path(p).parent.as_posix()
+        if parent_key in lockfiles_by_dir and parent_key not in changed_lockfiles_by_dir:
+            drifted_manifests.append(p)
+    return drifted_manifests
 
 
 def _detect_policy_file_change(
@@ -374,8 +377,8 @@ def _detect_policy_file_change(
 ) -> bool:
     if base_fps is None or head_fps is None:
         return False
-    base_policy = {fp for fp in base_fps if Path(fp.partition(":")[0]).name == "depveridian.yaml"}
-    head_policy = {fp for fp in head_fps if Path(fp.partition(":")[0]).name == "depveridian.yaml"}
+    base_policy = {fp for fp in base_fps if fp.partition(":")[0] == "depveridian.yaml"}
+    head_policy = {fp for fp in head_fps if fp.partition(":")[0] == "depveridian.yaml"}
     return base_policy != head_policy
 
 

@@ -186,3 +186,21 @@ def test_diff_inventories_source_change_downgrade_and_pre_existing_findings() ->
 def test_validate_git_ref_blocks_injection(bad_ref: str) -> None:
     with pytest.raises(ValueError):
         validate_git_ref(bad_ref)
+
+
+def test_lockfile_drift_is_scoped_per_manifest_directory() -> None:
+    base_fps = {"pyproject.toml:aaa", "uv.lock:bbb"}
+    head_fps = {
+        "pyproject.toml:aaa",
+        "uv.lock:bbb",
+        "examples/sample/requirements.txt:ccc",
+    }
+    report = diff_inventories(
+        base_ref="main",
+        head_ref="HEAD",
+        base_inventory=DependencyInventory(),
+        head_inventory=DependencyInventory(),
+        base_file_fingerprints=base_fps,
+        head_file_fingerprints=head_fps,
+    )
+    assert report.lockfile_drift_files == []
