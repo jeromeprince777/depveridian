@@ -50,3 +50,39 @@ args = ["mcp", "--workspace", "."]
 1. **Workspace containment:** File and Git diff paths are strictly confined to `--workspace` (or `DEPVERIDIAN_WORKSPACE_ROOT`). Path traversal outside the authorized root is rejected.
 2. **Read-only guarantee:** Tools never run `pip install`, `npm install`, or target repository hooks.
 3. **Human review on inconclusive results:** If a package returns `NOT_FOUND`, `VERSION_NOT_FOUND`, or `INCONCLUSIVE`, agents should prompt the developer rather than installing unverified dependencies.
+
+## 3. GitHub Actions Dependency Security Gate
+
+Depveridian ships a composite GitHub Action (`action.yml`) that evaluates dependency diffs or manifests without executing untrusted pull request build scripts.
+
+```yaml
+name: Dependency Gate
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  depveridian-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: jeromeprince777/depveridian@v0.1.0
+        with:
+          mode: diff
+          base-ref: origin/${{ github.base_ref }}
+          head-ref: HEAD
+          policy: depveridian.yaml
+```
+
+### Untrusted Pull Request Security Model
+
+- Runs on `pull_request` with `permissions: contents: read` (never `pull_request_target` with untrusted code checkout).
+- Never exposes registry tokens or private secrets to fork pull requests.
+- Passes all GitHub Action inputs via environment variables rather than inline shell template expansion.
+- Emits a sanitized Markdown job summary to `$GITHUB_STEP_SUMMARY` and propagates exit codes `0`–`4`.
+
