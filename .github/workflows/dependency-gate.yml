@@ -1,0 +1,32 @@
+name: Dependency Gate
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dependency-gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  dependency-gate:
+    name: Depveridian Supply Chain Gate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository with base history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Evaluate dependency changes
+        uses: ./
+        with:
+          mode: diff
+          target: "."
+          base-ref: origin/${{ github.base_ref }}
+          head-ref: HEAD
+          policy: depveridian.example.yaml
+          format: markdown
+          output-file: depveridian-gate-summary.md

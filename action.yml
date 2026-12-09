@@ -1,0 +1,130 @@
+name: "Depveridian Dependency Security Gate"
+description: "Verify dependencies before installation, detect hallucinated/typosquatted packages, scan OSV advisories, and diff Git revisions."
+author: "Jerome Prince"
+
+branding:
+  icon: "shield"
+  color: "green"
+
+inputs:
+  mode:
+    description: "Execution mode: 'diff' (Git revision diff) or 'scan' (manifest/directory scan)."
+    required: false
+    default: "diff"
+  target:
+    description: "Target repository, directory, or manifest file."
+    required: false
+    default: "."
+  base-ref:
+    description: "Baseline Git revision for 'diff' mode."
+    required: false
+    default: "origin/main"
+  head-ref:
+    description: "Candidate Git revision for 'diff' mode."
+    required: false
+    default: "HEAD"
+  policy:
+    description: "Optional path to trusted depveridian.yaml policy file."
+    required: false
+    default: "depveridian.yaml"
+  format:
+    description: "Report output format (markdown, json, html, sarif)."
+    required: false
+    default: "markdown"
+  output-file:
+    description: "Path where the generated report file will be written."
+    required: false
+    default: "depveridian-report.md"
+  offline:
+    description: "Run in offline cache-only mode ('true' or 'false')."
+    required: false
+    default: "false"
+  python-version:
+    description: "Python version used to run Depveridian."
+    required: false
+    default: "3.12"
+
+outputs:
+  exit-code:
+    description: "Depveridian gate exit code (0=passed, 1=violation, 2=inconclusive, 3=invalid, 4=error)."
+    value: ${{ steps.run-gate.outputs.exit-code }}
+  report-path:
+    description: "Path to the generated report artifact."
+    value: ${{ steps.run-gate.outputs.report-path }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python & uv
+      uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    - name: Run Depveridian Security Gate
+      id: run-gate
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        INPUT_MODE: ${{ inputs.mode }}
+        INPUT_TARGET: ${{ inputs.target }}
+        INPUT_BASE_REF: ${{ inputs.base-ref }}
+        INPUT_HEAD_REF: ${{ inputs.head-ref }}
+        INPUT_POLICY: ${{ inputs.policy }}
+        INPUT_FORMAT: ${{ inputs.format }}
+        INPUT_OUTPUT_FILE: ${{ inputs.output-file }}
+        INPUT_OFFLINE: ${{ inputs.offline }}
+      run: |
+        set +e
+        POLICY_ARGS=()
+        if [ -n "$INPUT_POLICY" ] && [ -f "$INPUT_POLICY" ]; then
+          POLICY_ARGS=(--policy "$INPUT_POLICY")
+        fi
+
+        OFFLINE_ARGS=()
+        if [ "$INPUT_OFFLINE" = "true" ]; then
+          OFFLINE_ARGS=(--offline)
+        fi
+
+        SUMMARY_FILE="${RUNNER_TEMP}/depveridian-summary.md"
+
+        if [ "$INPUT_MODE" = "diff" ]; then
+          uv run --project "$ACTION_PATH" depveridian diff \
+            --repo "$INPUT_TARGET" \
+            --base "$INPUT_BASE_REF" \
+            --head "$INPUT_HEAD_REF" \
+            "${POLICY_ARGS[@]}" \
+            "${OFFLINE_ARGS[@]}" \
+            --format "$INPUT_FORMAT" \
+            --output "$INPUT_OUTPUT_FILE"
+          GATE_EXIT=$?
+
+          uv run --project "$ACTION_PATH" depveridian diff \
+            --repo "$INPUT_TARGET" \
+            --base "$INPUT_BASE_REF" \
+            --head "$INPUT_HEAD_REF" \
+            "${POLICY_ARGS[@]}" \
+            "${OFFLINE_ARGS[@]}" \
+            --format markdown \
+            --output "$SUMMARY_FILE" >/dev/null 2>&1 || true
+        else
+          uv run --project "$ACTION_PATH" depveridian scan "$INPUT_TARGET" \
+            "${POLICY_ARGS[@]}" \
+            "${OFFLINE_ARGS[@]}" \
+            --format "$INPUT_FORMAT" \
+            --output "$INPUT_OUTPUT_FILE"
+          GATE_EXIT=$?
+
+          uv run --project "$ACTION_PATH" depveridian scan "$INPUT_TARGET" \
+            "${POLICY_ARGS[@]}" \
+            "${OFFLINE_ARGS[@]}" \
+            --format markdown \
+            --output "$SUMMARY_FILE" >/dev/null 2>&1 || true
+        fi
+
+        if [ -f "$SUMMARY_FILE" ] && [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+          cat "$SUMMARY_FILE" >> "$GITHUB_STEP_SUMMARY"
+        fi
+
+        echo "exit-code=${GATE_EXIT}" >> "$GITHUB_OUTPUT"
+        echo "report-path=${INPUT_OUTPUT_FILE}" >> "$GITHUB_OUTPUT"
+        exit "$GATE_EXIT"
