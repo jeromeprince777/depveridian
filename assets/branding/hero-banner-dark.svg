@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Depveridian hero banner (dark)">
+  <defs>
+    <linearGradient id="hd-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0A1D16" />
+      <stop offset="55%" stop-color="#0D1117" />
+      <stop offset="100%" stop-color="#0E251C" />
+    </linearGradient>
+    <linearGradient id="hd-glow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.24" />
+      <stop offset="50%" stop-color="#34D399" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#059669" stop-opacity="0.22" />
+    </linearGradient>
+    <pattern id="hd-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1E3A2F" stroke-width="0.6" stroke-opacity="0.45" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="320" rx="18" fill="url(#hd-bg)" stroke="#1E4D3B" stroke-width="1.5" />
+  <rect width="1200" height="320" rx="18" fill="url(#hd-grid)" />
+  <rect x="0" y="0" width="1200" height="4" fill="url(#hd-glow)" />
+
+  <!-- Subtle animated verification radar ring on left -->
+  <g transform="translate(135, 160)">
+    <circle cx="0" cy="0" r="78" fill="none" stroke="#10B981" stroke-width="1" stroke-opacity="0.25" stroke-dasharray="6 6">
+      <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="36s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="0" cy="0" r="62" fill="#0B241B" stroke="#1F6F50" stroke-width="1.5" />
+    <polygon points="0,-46 40,-23 40,23 0,46 -40,23 -40,-23" fill="#0E2D21" stroke="#34D399" stroke-width="3" stroke-linejoin="round" />
+    <polyline points="-39,-22 0,0 39,-22" fill="none" stroke="#1F6F50" stroke-width="2" />
+    <line x1="0" y1="0" x2="0" y2="45" stroke="#1F6F50" stroke-width="2" />
+    <circle cx="0" cy="0" r="17" fill="#0B241B" stroke="#34D399" stroke-width="2" />
+    <path d="M-8 0.5 L-2 6.5 L9 -6" fill="none" stroke="#34D399" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="40" cy="-23" r="4" fill="#34D399">
+      <animate attributeName="opacity" values="0.3;1;0.3" dur="2.4s" repeatCount="indefinite" />
+    </circle>
+  </g>
+
+  <!-- Title & Subtitle -->
+  <text x="255" y="102" fill="#F0FDF4" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="52" font-weight="800" letter-spacing="-1">Depveridian</text>
+  <rect x="572" y="72" width="76" height="28" rx="14" fill="#0F2E22" stroke="#10B981" stroke-width="1.2" />
+  <text x="610" y="90" text-anchor="middle" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600">v0.1.0</text>
+
+  <text x="257" y="144" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" font-weight="600">Trust your dependencies. Verify before you install.</text>
+  <text x="257" y="182" fill="#A7F3D0" fill-opacity="0.85" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16">Open-source pre-install supply chain verification, hallucination guard, OSV &amp; diff intelligence for devs &amp; AI agents.</text>
+
+  <!-- Capability Pills -->
+  <g transform="translate(257, 212)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600">
+    <rect x="0" y="0" width="136" height="32" rx="8" fill="#13251E" stroke="#1F6F50" />
+    <text x="68" y="20" text-anchor="middle" fill="#A7F3D0">PyPI &amp; npm</text>
+
+    <rect x="148" y="0" width="166" height="32" rx="8" fill="#13251E" stroke="#1F6F50" />
+    <text x="231" y="20" text-anchor="middle" fill="#A7F3D0">OSV + Typosquat</text>
+
+    <rect x="326" y="0" width="144" height="32" rx="8" fill="#13251E" stroke="#1F6F50" />
+    <text x="398" y="20" text-anchor="middle" fill="#A7F3D0">Git Diff Gate</text>
+
+    <rect x="482" y="0" width="142" height="32" rx="8" fill="#13251E" stroke="#1F6F50" />
+    <text x="553" y="20" text-anchor="middle" fill="#A7F3D0">Read-Only MCP</text>
+
+    <rect x="636" y="0" width="184" height="32" rx="8" fill="#13251E" stroke="#1F6F50" />
+    <text x="728" y="20" text-anchor="middle" fill="#A7F3D0">SARIF &amp; CycloneDX</text>
+  </g>
+
+  <!-- Live status badge -->
+  <g transform="translate(964, 34)">
+    <rect width="204" height="32" rx="16" fill="#0B241B" stroke="#1F6F50" />
+    <circle cx="18" cy="16" r="4.5" fill="#10B981">
+      <animate attributeName="r" values="3.5;5;3.5" dur="2s" repeatCount="indefinite" />
+    </circle>
+    <text x="32" y="20" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">READ-ONLY VERIFICATION</text>
+  </g>
+</svg>

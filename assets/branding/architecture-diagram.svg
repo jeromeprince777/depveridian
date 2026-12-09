@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 500" width="1120" height="500" role="img" aria-label="Depveridian system architecture diagram">
+  <rect width="1120" height="500" rx="16" fill="#0D1117" stroke="#1E4D3B" stroke-width="1.5" />
+  <text x="36" y="44" fill="#F0FDF4" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700">Depveridian Architecture (Read-Only Supply Chain Verification)</text>
+  <text x="36" y="66" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">Zero target code execution • Operational errors separated from NOT_FOUND • Trusted registry allowlists</text>
+
+  <!-- Column 1: Inputs & Non-Executing Parsers -->
+  <g transform="translate(36, 96)">
+    <rect width="230" height="368" rx="12" fill="#11191F" stroke="#1F6F50" stroke-width="1.5" />
+    <text x="18" y="32" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700">1. INPUTS &amp; PARSERS</text>
+    <rect x="16" y="50" width="198" height="62" rx="8" fill="#0B241B" stroke="#235C44" />
+    <text x="28" y="74" fill="#F0FDF4" font-family="ui-sans-serif, sans-serif" font-size="13" font-weight="600">Python Manifests</text>
+    <text x="28" y="96" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="11.5">requirements.txt, pyproject, uv.lock</text>
+
+    <rect x="16" y="124" width="198" height="62" rx="8" fill="#0B241B" stroke="#235C44" />
+    <text x="28" y="148" fill="#F0FDF4" font-family="ui-sans-serif, sans-serif" font-size="13" font-weight="600">JS/TS Manifests</text>
+    <text x="28" y="170" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="11.5">package.json, package-lock.json</text>
+
+    <rect x="16" y="198" width="198" height="62" rx="8" fill="#0B241B" stroke="#235C44" />
+    <text x="28" y="222" fill="#F0FDF4" font-family="ui-sans-serif, sans-serif" font-size="13" font-weight="600">Git &amp; Python AST</text>
+    <text x="28" y="244" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="11.5">git show base..head, AST imports</text>
+
+    <rect x="16" y="272" width="198" height="76" rx="8" fill="#0B241B" stroke="#235C44" />
+    <text x="28" y="296" fill="#F0FDF4" font-family="ui-sans-serif, sans-serif" font-size="13" font-weight="600">Path &amp; Workspace Guard</text>
+    <text x="28" y="318" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="11.5">Symlink rejection, root</text>
+    <text x="28" y="334" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="11.5">containment, ref validation</text>
+  </g>
+
+  <!-- Arrow 1->2 -->
+  <line x1="274" y1="280" x2="310" y2="280" stroke="#34D399" stroke-width="2.5" />
+  <polygon points="310,274 322,280 310,286" fill="#34D399" />
+
+  <!-- Column 2: Registries & SQLite Cache -->
+  <g transform="translate(326, 96)">
+    <rect width="230" height="368" rx="12" fill="#11191F" stroke="#1F6F50" stroke-width="1.5" />
+    <text x="18" y="32" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700">2. REGISTRIES &amp; CACHE</text>
+
+    <rect x="16" y="50" width="198" height="84" rx="8" fill="#0B241B" stroke="#235C44" />
+    <text x="28" y="74" fill="#F0FDF4" font-family="ui-sans-serif, sans-serif" font-size="13" font-weight="600">PyPI &amp; npm Adapters</text>
+    <text x="28" y="96" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="11.5">PEP 503 + scoped npm</text>
+    <text x="28" y="114" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="11.5">SSRF host allowlist + backoff</text>
+
+    <rect x="16" y="148" width="198" height="84" rx="8" fill="#0B241B" stroke="#235C44" />
+    <text x="28" y="172" fill="#F0FDF4" font-family="ui-sans-serif, sans-serif" font-size="13" font-weight="600">OSV Batch Client</text>
+    <text x="28" y="194" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="11.5">api.osv.dev/v1/querybatch</text>
+    <text x="28" y="212" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="11.5">Resolved version matching</text>
+
+    <rect x="16" y="246" width="198" height="102" rx="8" fill="#0B241B" stroke="#235C44" />
+    <text x="28" y="270" fill="#F0FDF4" font-family="ui-sans-serif, sans-serif" font-size="13" font-weight="600">SQLite Metadata Cache</text>
+    <text x="28" y="292" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="11.5">Parameterized SQLite queries</text>
+    <text x="28" y="310" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="11.5">Explicit TTL &amp; stale marker</text>
+    <text x="28" y="328" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="11.5">Offline mode support</text>
+  </g>
+
+  <!-- Arrow 2->3 -->
+  <line x1="564" y1="280" x2="600" y2="280" stroke="#34D399" stroke-width="2.5" />
+  <polygon points="600,274 612,280 600,286" fill="#34D399" />
+
+  <!-- Column 3: Verification, Intelligence & Policy -->
+  <g transform="translate(616, 96)">
+    <rect width="230" height="368" rx="12" fill="#11191F" stroke="#1F6F50" stroke-width="1.5" />
+    <text x="18" y="32" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700">3. ANALYSIS &amp; POLICY</text>
+
+    <rect x="16" y="50" width="198" height="70" rx="8" fill="#0B241B" stroke="#235C44" />
+    <text x="28" y="74" fill="#F0FDF4" font-family="ui-sans-serif, sans-serif" font-size="13" font-weight="600">Verification Engine</text>
+    <text x="28" y="96" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="11.5">EXISTS / NOT_FOUND /</text>
+    <text x="28" y="111" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="11.5">UNAVAILABLE / PRIVATE</text>
+
+    <rect x="16" y="132" width="198" height="66" rx="8" fill="#0B241B" stroke="#235C44" />
+    <text x="28" y="156" fill="#F0FDF4" font-family="ui-sans-serif, sans-serif" font-size="13" font-weight="600">Similarity &amp; SPDX</text>
+    <text x="28" y="178" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="11.5">RapidFuzz + license rules</text>
+
+    <rect x="16" y="210" width="198" height="66" rx="8" fill="#0B241B" stroke="#235C44" />
+    <text x="28" y="234" fill="#F0FDF4" font-family="ui-sans-serif, sans-serif" font-size="13" font-weight="600">Policy &amp; Exceptions</text>
+    <text x="28" y="256" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="11.5">yaml.safe_load + expiries</text>
+
+    <rect x="16" y="288" width="198" height="60" rx="8" fill="#0B241B" stroke="#235C44" />
+    <text x="28" y="312" fill="#F0FDF4" font-family="ui-sans-serif, sans-serif" font-size="13" font-weight="600">Exit Code Mapping</text>
+    <text x="28" y="332" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="11.5">0 PASS | 1 FAIL | 2 INC | 3-4 ERR</text>
+  </g>
+
+  <!-- Arrow 3->4 -->
+  <line x1="854" y1="280" x2="890" y2="280" stroke="#34D399" stroke-width="2.5" />
+  <polygon points="890,274 902,280 890,286" fill="#34D399" />
+
+  <!-- Column 4: Interfaces & Outputs -->
+  <g transform="translate(906, 96)">
+    <rect width="178" height="368" rx="12" fill="#11191F" stroke="#1F6F50" stroke-width="1.5" />
+    <text x="16" y="32" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700">4. INTERFACES</text>
+
+    <rect x="14" y="54" width="150" height="52" rx="8" fill="#0F2E22" stroke="#34D399" />
+    <text x="89" y="85" text-anchor="middle" fill="#F0FDF4" font-family="ui-monospace, monospace" font-size="13" font-weight="600">CLI &amp; Rich UI</text>
+
+    <rect x="14" y="118" width="150" height="52" rx="8" fill="#0F2E22" stroke="#34D399" />
+    <text x="89" y="149" text-anchor="middle" fill="#F0FDF4" font-family="ui-monospace, monospace" font-size="13" font-weight="600">Stdio MCP Server</text>
+
+    <rect x="14" y="182" width="150" height="52" rx="8" fill="#0F2E22" stroke="#34D399" />
+    <text x="89" y="213" text-anchor="middle" fill="#F0FDF4" font-family="ui-monospace, monospace" font-size="13" font-weight="600">GitHub Action</text>
+
+    <rect x="14" y="246" width="150" height="52" rx="8" fill="#0F2E22" stroke="#34D399" />
+    <text x="89" y="277" text-anchor="middle" fill="#F0FDF4" font-family="ui-monospace, monospace" font-size="13" font-weight="600">HTML &amp; Markdown</text>
+
+    <rect x="14" y="310" width="150" height="44" rx="8" fill="#0F2E22" stroke="#34D399" />
+    <text x="89" y="337" text-anchor="middle" fill="#F0FDF4" font-family="ui-monospace, monospace" font-size="13" font-weight="600">SARIF &amp; SBOM</text>
+  </g>
+</svg>
