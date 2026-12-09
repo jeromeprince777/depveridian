@@ -6,11 +6,13 @@ from depveridian.registries.http import (
     HTTPJsonResult,
     validate_outbound_url,
 )
+from depveridian.registries.npm import NpmRegistryAdapter
 from depveridian.registries.pypi import PyPIRegistryAdapter
 
 __all__ = [
     "BoundedRegistryHTTPClient",
     "HTTPJsonResult",
+    "NpmRegistryAdapter",
     "PyPIRegistryAdapter",
     "RegistryAdapter",
     "validate_outbound_url",
