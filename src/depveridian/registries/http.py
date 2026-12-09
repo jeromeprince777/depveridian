@@ -15,7 +15,7 @@ from depveridian import __version__
 from depveridian.config import TRUSTED_PUBLIC_HOSTS, DepveridianSettings
 
 USER_AGENT = f"Depveridian/{__version__} (+https://github.com/jeromeprince777/depveridian)"
-_MAX_RESPONSE_BYTES = 10 * 1024 * 1024  # 10 MiB safety ceiling for registry metadata JSON
+_MAX_RESPONSE_BYTES = 50 * 1024 * 1024  # 50 MiB ceiling for large multi-wheel registry JSONs
 
 
 def validate_outbound_url(url: str, *, allow_custom_registries: bool = False) -> str:
