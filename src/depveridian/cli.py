@@ -16,6 +16,7 @@ from depveridian.cache import SQLiteCache
 from depveridian.config import DepveridianSettings
 from depveridian.demo import run_offline_demo
 from depveridian.mcp_server import create_mcp_server
+from depveridian.parsers import parse_target
 from depveridian.policies import (
     PolicyConfig,
     PolicyConfigError,
@@ -25,8 +26,11 @@ from depveridian.policies import (
 )
 from depveridian.reporters import (
     build_scan_report,
+    render_cyclonedx_sbom,
+    render_html_report,
     render_json_report,
     render_markdown_report,
+    render_sarif_report,
     render_terminal_report,
 )
 from depveridian.schemas import Ecosystem, ExitCode, ScanReport
@@ -46,6 +50,14 @@ class OutputFormat(StrEnum):
     TERMINAL = "terminal"
     JSON = "json"
     MARKDOWN = "markdown"
+    HTML = "html"
+    SARIF = "sarif"
+
+
+class SbomFormat(StrEnum):
+    """Supported SBOM formats."""
+
+    CYCLONEDX = "cyclonedx"
 
 
 def _version_callback(value: bool) -> None:
@@ -393,6 +405,55 @@ def demo(
 
 
 @app.command()
+def sbom(
+    target: Annotated[
+        Path,
+        typer.Argument(help="Manifest file or repository directory."),
+    ] = Path("."),
+    sbom_format: Annotated[
+        SbomFormat,
+        typer.Option("--format", "-f"),
+    ] = SbomFormat.CYCLONEDX,
+    output: Annotated[
+        Path | None,
+        typer.Option("--output", "-o", help="Write CycloneDX SBOM to file."),
+    ] = None,
+    verify_licenses: Annotated[
+        bool,
+        typer.Option("--verify/--no-verify", help="Enrich SBOM with registry license metadata."),
+    ] = False,
+    offline: Annotated[
+        bool,
+        typer.Option("--offline"),
+    ] = False,
+) -> None:
+    """Generate a CycloneDX 1.5 JSON SBOM for discovered dependencies."""
+    if not target.exists():
+        typer.echo(f"Error: target path does not exist: {target}", err=True)
+        raise typer.Exit(code=int(ExitCode.INVALID_INPUT))
+    _ = sbom_format
+    try:
+        inventory = parse_target(target)
+    except (ValueError, OSError) as exc:
+        typer.echo(f"Error parsing target for SBOM: {exc}", err=True)
+        raise typer.Exit(code=int(ExitCode.INVALID_INPUT)) from exc
+
+    bundle = None
+    if verify_licenses:
+        settings = _build_settings(offline=offline)
+        engine = VerificationEngine(
+            settings=settings, scan_vulnerabilities=False, check_similarity=False
+        )
+        bundle = asyncio.run(engine.verify_inventory(inventory))
+
+    rendered = render_cyclonedx_sbom(inventory, bundle=bundle)
+    if output is not None:
+        output.write_text(rendered, encoding="utf-8")
+    else:
+        typer.echo(rendered)
+
+
+@app.command()
 def mcp(
     workspace: Annotated[
         Path | None,
@@ -487,6 +548,22 @@ def _emit_report(
 
     if output_format is OutputFormat.MARKDOWN:
         rendered = render_markdown_report(scan_report, diff_report=diff_report)
+        if output_path is not None:
+            output_path.write_text(rendered, encoding="utf-8")
+        else:
+            typer.echo(rendered)
+        return
+
+    if output_format is OutputFormat.HTML:
+        rendered = render_html_report(scan_report, diff_report=diff_report)
+        if output_path is not None:
+            output_path.write_text(rendered, encoding="utf-8")
+        else:
+            typer.echo(rendered)
+        return
+
+    if output_format is OutputFormat.SARIF:
+        rendered = render_sarif_report(scan_report)
         if output_path is not None:
             output_path.write_text(rendered, encoding="utf-8")
         else:
