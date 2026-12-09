@@ -112,7 +112,7 @@ def load_git_revision_inventory(repo_root: Path, rev: str) -> tuple[DependencyIn
     manifest_paths = [
         p
         for p in tracked_paths
-        if is_supported_manifest_name(Path(p).name) or Path(p).name == "depveridian.yaml"
+        if is_supported_manifest_name(Path(p).name) or p == "depveridian.yaml"
     ]
 
     file_hashes: set[str] = set()
@@ -374,8 +374,8 @@ def _detect_policy_file_change(
 ) -> bool:
     if base_fps is None or head_fps is None:
         return False
-    base_policy = {fp for fp in base_fps if Path(fp.partition(":")[0]).name == "depveridian.yaml"}
-    head_policy = {fp for fp in head_fps if Path(fp.partition(":")[0]).name == "depveridian.yaml"}
+    base_policy = {fp for fp in base_fps if fp.partition(":")[0] == "depveridian.yaml"}
+    head_policy = {fp for fp in head_fps if fp.partition(":")[0] == "depveridian.yaml"}
     return base_policy != head_policy
 
 
